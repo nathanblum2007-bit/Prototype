@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class Player : MonoBehaviour
 {
     public float jumpForce = 5f;
     public float moveSpeed = 5f;
@@ -19,6 +19,8 @@ public class PlayerMovement : MonoBehaviour
     public float mouseSensitivity = 0.6f;
     private float camRotationX;
 
+    public Gun gun;
+    private bool isHoldingAttack = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,6 +36,10 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         HandleLook();
+
+        if(isHoldingAttack && gun != null){
+            gun.Shoot();
+        }
     }
 
     void FixedUpdate(){
@@ -75,6 +81,28 @@ public class PlayerMovement : MonoBehaviour
 
         transform.Rotate(Vector3.up * mouseX);
     }
+
+    void OnAttack(){
+        isHoldingAttack = true;
+    }
+
+    void OnAttackRelease(){
+        isHoldingAttack = false;
+    }
+
+    void OnReload(){
+        if(gun != null){
+            gun.TryReload();
+        }
+    }
+
+    void OnDrop(){
+        if(gun != null){
+            gun.Drop();
+            gun = null;
+        }
+    }
+
 }
 
 
