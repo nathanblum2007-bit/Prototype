@@ -1,9 +1,9 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewWeaponData", menuName = "Weapons/Weapon Data")]
+[CreateAssetMenu(fileName = "NewGunData", menuName = "Guns/Gun Data")]
 public class GunSO : ScriptableObject
 {
-    public string weaponName;
+    public string gunName;
     public GameObject groundPrefab;
     public GameObject bulletPrefab;
 

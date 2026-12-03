@@ -56,14 +56,9 @@ public class Gun : MonoBehaviour
         nextTimeToFire = Time.time + fireRate;
         currentAmmo --;
 
-        Quaternion adjustedRotation = bulletSpawnPoint.rotation * Quaternion.Euler(-3f, -1.5f, 0f);
-
-        Instantiate(bullet, bulletSpawnPoint.position, adjustedRotation);
-
-        StopCoroutine(nameof(Recoil));
-        StartCoroutine(nameof(Recoil));
-
-
+        Instantiate(bullet, bulletSpawnPoint.position, bulletSpawnPoint.rotation);
+        StopCoroutine(Recoil());
+        StartCoroutine(Recoil());
     }
 
     IEnumerator Reload(){

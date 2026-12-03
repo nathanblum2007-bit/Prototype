@@ -20,6 +20,7 @@ public class Player : MonoBehaviour
     private float camRotationX;
 
     public Gun gun;
+    public Melee meleeWeapon;
     private bool isHoldingAttack = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -39,6 +40,8 @@ public class Player : MonoBehaviour
 
         if(isHoldingAttack && gun != null){
             gun.Shoot();
+        }else if (isHoldingAttack && meleeWeapon != null){
+            meleeWeapon.Attack();
         }
     }
 
