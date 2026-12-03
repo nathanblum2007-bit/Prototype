@@ -1237,6 +1237,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2130698731}
   - component: {fileID: 2130698732}
+  - component: {fileID: 2130698733}
   m_Layer: 0
   m_Name: A*
   m_TagString: Untagged
@@ -1275,7 +1276,21 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   gridWorldSize: {x: 100, y: 100}
-  nodeRadius: 1
+  nodeRadius: 0.2
+--- !u!114 &2130698733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130698730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3b6dd7a39f2ebc48a18892b467f4b82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pathfinding
+  seeker: {fileID: 1887967624}
+  target: {fileID: 817411908}
 --- !u!1001 &556930512196931971
 PrefabInstance:
   m_ObjectHideFlags: 0
