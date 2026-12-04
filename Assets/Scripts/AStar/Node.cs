@@ -10,7 +10,6 @@ public class Node : IHeapItem<Node>{
     public int costSoFar;
     public int heurVal;
     public Node parent;
-    int heapIndex;
 
     public Node(bool walkable, Vector3 worldPos, int gridX, int gridY){
         this.walkable = walkable;
