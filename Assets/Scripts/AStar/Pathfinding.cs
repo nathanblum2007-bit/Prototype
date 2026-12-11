@@ -50,13 +50,17 @@ public class Pathfinding : MonoBehaviour
                 foreach(Node neighbour in grid.GetNeighbours(currentNode)){
                     if(!neighbour.walkable || closedSet.Contains(neighbour)) continue;
 
-                    int newMovementCostToNeighbour = currentNode.costSoFar + Heuristic(currentNode, neighbour);
+                    int newMovementCostToNeighbour = currentNode.costSoFar + Heuristic(currentNode, neighbour) + neighbour.moveCost;
                     if(newMovementCostToNeighbour < neighbour.costSoFar || !openSet.Contains(neighbour)){
                         neighbour.costSoFar = newMovementCostToNeighbour;
                         neighbour.heurVal = Heuristic(neighbour, targetNode);
                         neighbour.parent = currentNode;
 
-                        if(!openSet.Contains(neighbour)) openSet.Add(neighbour);
+                        if(!openSet.Contains(neighbour)){
+                             openSet.Add(neighbour);
+                        }else{
+                            openSet.UpdateItem(neighbour);
+                        }
                     }
                 }
             }

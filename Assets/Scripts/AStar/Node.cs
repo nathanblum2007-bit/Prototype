@@ -7,15 +7,18 @@ public class Node : IHeapItem<Node>{
     public int gridX;
     public int gridY;
 
+    public int moveCost;
+
     public int costSoFar;
     public int heurVal;
     public Node parent;
 
-    public Node(bool walkable, Vector3 worldPos, int gridX, int gridY){
+    public Node(bool walkable, Vector3 worldPos, int gridX, int gridY, int moveCost){
         this.walkable = walkable;
         this.worldPosition = worldPos;
         this.gridX = gridX;
         this.gridY = gridY;
+        this.moveCost = moveCost;
     }
 
     public int totalCost(){
