@@ -4,7 +4,6 @@ A 3D first-person survival game built in Unity (C#). Scavenge food, water, and a
  
 > **Status: work in progress.** See the [Roadmap](#roadmap) for what is finished and what is planned.
  
-[Gameplay GIF]
  <img width="652" height="370" alt="demo" src="https://github.com/user-attachments/assets/1023371d-30a7-41c9-aea6-7c37f638817c" />
 
 ## Features
